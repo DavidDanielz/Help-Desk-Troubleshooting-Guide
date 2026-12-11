@@ -14,7 +14,7 @@ The objective is to develop a structured approach to identifying technical probl
 
 This project also serves as a personal technical reference that I can continue expanding throughout my IT career.
 
-The scenarios are representative support cases. They are intended for training and reference purposes and do not represent actual production incidents.
+The scenarios are representative support cases intended for training and reference purposes. They do not represent actual production incidents.
 
 <h2>Project Objectives</h2>
 
@@ -89,6 +89,31 @@ The scenarios are representative support cases. They are intended for training a
 19. [Windows Update Failure](#19-windows-update-failure)
 20. [Computer Freezing or Blue Screen](#20-computer-freezing-or-blue-screen)
 
+### Additional Reference Material
+
+- [Essential Help Desk Commands](#essential-help-desk-commands)
+- [Common Windows Event IDs](#common-windows-event-ids)
+- [Ticket Prioritization](#ticket-prioritization)
+- [Help Desk Ticket Documentation Template](#help-desk-ticket-documentation-template)
+- [Example Completed Support Ticket](#example-completed-support-ticket)
+- [Escalation Guidelines](#escalation-guidelines)
+- [Security Best Practices](#security-best-practices)
+- [Practical Lab Progress](#practical-lab-progress)
+- [Related Hands-On Projects](#related-hands-on-projects)
+
+---
+
+<h2>Knowledge Base Color Guide</h2>
+
+| Section | Purpose |
+|---|---|
+| <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge"/> | Identifies the issue reported by the user. |
+| <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge"/> | Identifies possible causes of the issue. |
+| <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge"/> | Provides step-by-step troubleshooting instructions. |
+| <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge"/> | Describes the expected successful outcome. |
+| <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge"/> | Identifies when additional support is required. |
+| <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge"/> | Demonstrates professional ticket documentation. |
+
 ---
 
 <h2>Standard Troubleshooting Methodology</h2>
@@ -123,25 +148,45 @@ flowchart TD
     K -->|No| I
     K -->|Yes| L[Document Resolution]
     L --> M[Close Ticket]
+
+    style A fill:#D32F2F,color:#FFFFFF
+    style B fill:#003366,color:#FFFFFF
+    style C fill:#0078D4,color:#FFFFFF
+    style D fill:#0078D4,color:#FFFFFF
+    style E fill:#0078D4,color:#FFFFFF
+    style F fill:#E67E22,color:#FFFFFF
+    style G fill:#E67E22,color:#FFFFFF
+    style H fill:#0078D4,color:#FFFFFF
+    style I fill:#7952B3,color:#FFFFFF
+    style J fill:#0078D4,color:#FFFFFF
+    style K fill:#E67E22,color:#FFFFFF
+    style L fill:#003366,color:#FFFFFF
+    style M fill:#228B22,color:#FFFFFF
 ```
 
 ---
 
 <h2>Account and Access Management</h2>
 
-<h3 id="01-forgotten-password">
-  <img src="https://img.shields.io/badge/SCENARIO_01-FORGOTTEN_PASSWORD-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="01-forgotten-password"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_01-FORGOTTEN_PASSWORD-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 01: Forgotten Password"/>
 </h3>
 
 **Category:** Identity and Access Management
 
-**Example ticket:** HD-001
+**Example Ticket:** HD-001
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user cannot access their workstation because they have forgotten their password.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Forgotten password.
 - Recently changed password.
@@ -149,7 +194,9 @@ The user cannot access their workstation because they have forgotten their passw
 - Expired password.
 - Incorrect username.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Verify the user's identity according to company policy.
 2. Confirm the correct username and domain.
@@ -163,13 +210,17 @@ The user cannot access their workstation because they have forgotten their passw
 10. Securely communicate the temporary password.
 11. Have the user sign in and create a new password.
 
+For cloud-only accounts, use the authorized password reset procedure in Microsoft Entra ID. For hybrid accounts, follow the organization's designated password management process.
+
 **Administrative Tool:**
 
-```powershell
+```cmd
 dsa.msc
 ```
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The user successfully authenticates with a new password.
 
@@ -177,29 +228,39 @@ The user successfully authenticates with a new password.
 
 Confirm that the user can sign in and access authorized resources.
 
-**Escalation Criteria:**
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Escalate if the password reset fails, the account is privileged, or suspicious activity is identified.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Verified user identity and account status. Reset password according to policy. User successfully authenticated and confirmed access.
 
 ---
 
-<h3 id="02-locked-user-account">
-  <img src="https://img.shields.io/badge/SCENARIO_02-LOCKED_USER_ACCOUNT-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="02-locked-user-account"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_02-LOCKED_USER_ACCOUNT-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 02: Locked User Account"/>
 </h3>
 
 **Category:** Identity and Access Management
 
 **Example Ticket:** HD-002
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user receives a message indicating that their account has been locked.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Repeated incorrect password attempts.
 - Cached credentials.
@@ -207,7 +268,9 @@ The user receives a message indicating that their account has been locked.
 - Outdated credentials in a scheduled task or service.
 - Unauthorized authentication attempts.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Verify the user's identity.
 2. Open Active Directory Users and Computers.
@@ -238,33 +301,49 @@ These commands require the Active Directory PowerShell module and appropriate pe
 
 - Event ID 4740: A user account was locked out.
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The account is unlocked and the user regains access.
 
-**Escalation Criteria:**
+**Verification:**
+
+Confirm successful authentication and check whether the account becomes locked again.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Repeated lockouts, suspicious authentication attempts, or an unidentified source of failed authentication.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Confirmed account lockout. Investigated authentication failures, unlocked the account, and verified successful user sign-in.
 
 ---
 
-<h3 id="03-mfa-authentication-failure">
-  <img src="https://img.shields.io/badge/SCENARIO_03-MFA_AUTHENTICATION_FAILURE-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="03-mfa-authentication-failure"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_03-MFA_AUTHENTICATION_FAILURE-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 03: MFA Authentication Failure"/>
 </h3>
 
 **Category:** Identity and Access Management
 
 **Example Ticket:** HD-003
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user cannot complete multifactor authentication after replacing or losing their mobile device.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Lost or replaced mobile device.
 - Outdated authentication method.
@@ -272,7 +351,9 @@ The user cannot complete multifactor authentication after replacing or losing th
 - Incorrect device time.
 - Network connectivity issues.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Verify the user's identity using an approved recovery procedure.
 2. Determine whether the user has another registered authentication method.
@@ -280,17 +361,20 @@ The user cannot complete multifactor authentication after replacing or losing th
 4. Select **Entra ID > Users > All users**.
 5. Locate the affected user.
 6. Review **Authentication methods**.
-7. Remove an obsolete authentication method or require MFA re-registration if authorized.
-8. Revoke active sessions when appropriate under the organization's security policy.
-9. Have the user register an approved authentication method.
-10. Verify successful authentication and application access.
-11. Review relevant audit and sign-in logs.
+7. Confirm an approved recovery method is available before removing existing methods.
+8. Remove an obsolete authentication method or require MFA re-registration if authorized.
+9. Revoke active sessions when appropriate under organizational security policy.
+10. Have the user register an approved authentication method.
+11. Verify successful authentication and application access.
+12. Review relevant audit and sign-in logs.
 
 **Administrative Portal:**
 
 https://entra.microsoft.com
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The user restores access using a valid authentication method.
 
@@ -298,29 +382,43 @@ The user restores access using a valid authentication method.
 
 Confirm that the authentication method is registered and usable. Where possible, verify a fresh MFA challenge.
 
-**Escalation Criteria:**
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Suspected account compromise, privileged accounts, unavailable recovery methods, or Conditional Access restrictions.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Verified user identity. Reviewed registered authentication methods and completed authorized MFA recovery. Confirmed restored account access and documented verification results.
 
+**Related Hands-On Lab:**
+
+[Microsoft Entra ID User Support Lab](https://github.com/DavidDanielz/Entra-ID-User-Support-Lab)
+
 ---
 
-<h3 id="04-unable-to-log-in">
-  <img src="https://img.shields.io/badge/SCENARIO_04-UNABLE_TO_LOG_IN-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="04-unable-to-log-in"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_04-UNABLE_TO_LOG_IN-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 04: Unable to Log In"/>
 </h3>
 
 **Category:** Authentication Troubleshooting
 
 **Example Ticket:** HD-004
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user cannot authenticate to their workstation or corporate application.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Incorrect credentials.
 - Disabled or locked account.
@@ -329,7 +427,9 @@ The user cannot authenticate to their workstation or corporate application.
 - Incorrect DNS configuration.
 - Authentication policy restrictions.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Obtain the exact error message.
 2. Verify the user's identity.
@@ -351,38 +451,56 @@ whoami
 hostname
 ```
 
+Run workstation diagnostics from an authorized support session if the affected user cannot sign in.
+
 **Relevant Events and Errors:**
 
 - Windows Event ID 4625: Failed account logon.
 - Microsoft Entra error 50126: Invalid username or password.
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The user successfully authenticates.
 
-**Escalation Criteria:**
+**Verification:**
+
+Confirm successful sign-in and access to required applications.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Domain controller outages, trust relationship failures, policy restrictions, or suspected account compromise.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Reviewed authentication error, account status, and network connectivity. Applied the appropriate correction and verified successful authentication.
 
 ---
 
-<h3 id="05-access-denied-to-files-or-folders">
-  <img src="https://img.shields.io/badge/SCENARIO_05-ACCESS_DENIED-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="05-access-denied-to-files-or-folders"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_05-ACCESS_DENIED-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 05: Access Denied"/>
 </h3>
 
 **Category:** Access Management
 
 **Example Ticket:** HD-005
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user receives an Access Denied message when attempting to open a shared folder.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Missing security group membership.
 - Incorrect NTFS permissions.
@@ -390,7 +508,9 @@ The user receives an Access Denied message when attempting to open a shared fold
 - Recently modified access rights.
 - Unauthorized access request.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Obtain the exact folder path.
 2. Determine whether the user previously had access.
@@ -413,19 +533,29 @@ whoami /groups
 Get-Acl -Path "C:\SharedFolder"
 ```
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The user receives the minimum permissions required to perform their assigned responsibilities.
+
+**Verification:**
+
+Confirm that the user can perform authorized actions without receiving unnecessary permissions.
 
 **Security Consideration:**
 
 Never grant access solely because a user requests it. Follow least privilege and approved access management procedures.
 
-**Escalation Criteria:**
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Missing approval, sensitive resources, complex permission inheritance, or conflicting permissions.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Reviewed group membership and resource permissions. Confirmed access authorization and applied the approved correction. Verified access.
 
@@ -433,19 +563,25 @@ Missing approval, sensitive resources, complex permission inheritance, or confli
 
 <h2>Networking and Connectivity</h2>
 
-<h3 id="06-no-internet-connection">
-  <img src="https://img.shields.io/badge/SCENARIO_06-NO_INTERNET_CONNECTION-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="06-no-internet-connection"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_06-NO_INTERNET_CONNECTION-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 06: No Internet Connection"/>
 </h3>
 
 **Category:** Network Troubleshooting
 
 **Example Ticket:** HD-006
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user cannot access websites or internet-based applications.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Disconnected Ethernet cable.
 - Disabled network adapter.
@@ -454,7 +590,9 @@ The user cannot access websites or internet-based applications.
 - DNS failure.
 - Network outage.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Determine whether one or multiple users are affected.
 2. Check Ethernet or wireless connectivity.
@@ -479,33 +617,49 @@ tracert microsoft.com
 
 Use external destinations only when permitted by company policy. A failed ping alone does not prove that a destination is unavailable.
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 Network connectivity and access to required applications are restored.
 
-**Escalation Criteria:**
+**Verification:**
+
+Confirm that the user can access approved websites and required business applications.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Multiple affected users, DHCP server failure, infrastructure outage, or firewall restrictions.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Checked network adapter, IP configuration, gateway connectivity, and DNS resolution. Identified the connectivity issue and verified restoration.
 
 ---
 
-<h3 id="07-wi-fi-connection-issues">
-  <img src="https://img.shields.io/badge/SCENARIO_07-WIFI_CONNECTION_ISSUES-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="07-wi-fi-connection-issues"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_07-WIFI_CONNECTION_ISSUES-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 07: Wi-Fi Connection Issues"/>
 </h3>
 
 **Category:** Wireless Networking
 
 **Example Ticket:** HD-007
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user's laptop cannot connect to the corporate wireless network.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Airplane mode enabled.
 - Incorrect wireless credentials.
@@ -514,7 +668,9 @@ The user's laptop cannot connect to the corporate wireless network.
 - Authentication or certificate failure.
 - Outdated wireless driver.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Confirm that airplane mode is disabled.
 2. Verify that Wi-Fi is enabled.
@@ -535,33 +691,49 @@ netsh wlan show profiles
 ipconfig /all
 ```
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The workstation connects to the approved wireless network.
 
-**Escalation Criteria:**
+**Verification:**
+
+Confirm a valid IP address and stable access to required network resources.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Wireless infrastructure failure, certificate problems, or multiple affected users.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Reviewed wireless adapter, network configuration, and authentication settings. Restored connectivity and confirmed network access.
 
 ---
 
-<h3 id="08-vpn-connection-failure">
-  <img src="https://img.shields.io/badge/SCENARIO_08-VPN_CONNECTION_FAILURE-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="08-vpn-connection-failure"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_08-VPN_CONNECTION_FAILURE-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 08: VPN Connection Failure"/>
 </h3>
 
 **Category:** Remote Access
 
 **Example Ticket:** HD-008
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 A remote employee cannot connect to the corporate VPN.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Unstable internet connection.
 - Incorrect credentials.
@@ -570,7 +742,9 @@ A remote employee cannot connect to the corporate VPN.
 - Outdated VPN client.
 - VPN gateway outage.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Obtain the VPN error message.
 2. Confirm that the user's internet connection works.
@@ -599,33 +773,49 @@ Test-NetConnection vpn.example.com -Port 443
 
 Port 443 is an example. Use the port required by the organization's VPN solution.
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The user establishes a secure VPN connection and accesses authorized internal resources.
 
-**Escalation Criteria:**
+**Verification:**
+
+Confirm VPN connection status and access to an approved internal resource.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Certificate errors, gateway outages, firewall restrictions, or persistent authentication failures.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Verified internet connectivity, account status, MFA, and VPN configuration. Applied approved troubleshooting steps and confirmed remote access.
 
 ---
 
-<h3 id="09-dns-resolution-issues">
-  <img src="https://img.shields.io/badge/SCENARIO_09-DNS_RESOLUTION_ISSUES-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="09-dns-resolution-issues"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_09-DNS_RESOLUTION_ISSUES-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 09: DNS Resolution Issues"/>
 </h3>
 
 **Category:** DNS Troubleshooting
 
 **Example Ticket:** HD-009
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user can reach a server by IP address but cannot access it using its hostname.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Incorrect DNS server configuration.
 - Stale DNS cache.
@@ -633,7 +823,9 @@ The user can reach a server by IP address but cannot access it using its hostnam
 - Unavailable DNS server.
 - Incorrect DNS suffix.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Confirm the affected hostname.
 2. Verify basic network connectivity.
@@ -659,37 +851,53 @@ nslookup server.example.com
 ipconfig /flushdns
 ```
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The affected hostname resolves to the correct IP address.
+
+**Verification:**
+
+Repeat the DNS lookup and confirm that the user can access the resource by hostname.
 
 **Security Consideration:**
 
 Domain-joined workstations should use organization-approved DNS servers. Do not replace internal DNS settings with public DNS servers as a routine fix.
 
-**Escalation Criteria:**
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Missing DNS records, server outages, or widespread resolution failures.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Verified network connectivity and identified a name resolution issue. Reviewed DNS configuration, applied the appropriate correction, and verified hostname resolution.
 
 ---
 
-<h3 id="10-unable-to-access-network-drives">
-  <img src="https://img.shields.io/badge/SCENARIO_10-NETWORK_DRIVE_ISSUES-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="10-unable-to-access-network-drives"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_10-NETWORK_DRIVE_ISSUES-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 10: Network Drive Issues"/>
 </h3>
 
 **Category:** Network Resources
 
 **Example Ticket:** HD-010
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 A mapped network drive is disconnected or unavailable.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Disconnected VPN.
 - Incorrect UNC path.
@@ -698,7 +906,9 @@ A mapped network drive is disconnected or unavailable.
 - Missing permissions.
 - Stale mapped drive connection.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Obtain the affected drive letter and network path.
 2. Verify network or VPN connectivity.
@@ -730,15 +940,25 @@ net use Z: \\fileserver\shared /persistent:yes
 
 Replace the example server and share names with approved organizational values.
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The mapped network drive becomes available.
 
-**Escalation Criteria:**
+**Verification:**
+
+Confirm that the user can open the mapped drive and access authorized files.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 File server outage, SMB connectivity restrictions, or unauthorized access.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Verified network connectivity, share availability, and access permissions. Restored the approved network drive mapping and confirmed access.
 
@@ -746,19 +966,25 @@ File server outage, SMB connectivity restrictions, or unauthorized access.
 
 <h2>Microsoft 365 and Software</h2>
 
-<h3 id="11-outlook-email-issues">
-  <img src="https://img.shields.io/badge/SCENARIO_11-OUTLOOK_EMAIL_ISSUES-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="11-outlook-email-issues"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_11-OUTLOOK_EMAIL_ISSUES-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 11: Outlook Email Issues"/>
 </h3>
 
 **Category:** Microsoft 365 Support
 
 **Example Ticket:** HD-011
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user cannot send or receive email through Microsoft Outlook.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Network connectivity failure.
 - Outlook working offline.
@@ -767,7 +993,9 @@ The user cannot send or receive email through Microsoft Outlook.
 - Damaged Outlook profile.
 - Microsoft 365 service outage.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Determine whether sending, receiving, or both are affected.
 2. Verify internet connectivity.
@@ -792,33 +1020,49 @@ outlook.exe /safe
 - https://outlook.office.com
 - https://admin.microsoft.com
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The user can send and receive email.
 
-**Escalation Criteria:**
+**Verification:**
+
+Send and receive a test message and confirm normal mailbox synchronization.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Mail flow restrictions, Exchange Online outages, mailbox corruption, or unresolved authentication issues.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Compared desktop and web Outlook functionality. Reviewed connectivity, account status, and mailbox configuration. Verified successful email transmission.
 
 ---
 
-<h3 id="12-microsoft-teams-issues">
-  <img src="https://img.shields.io/badge/SCENARIO_12-MICROSOFT_TEAMS_ISSUES-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="12-microsoft-teams-issues"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_12-MICROSOFT_TEAMS_ISSUES-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 12: Microsoft Teams Issues"/>
 </h3>
 
 **Category:** Collaboration Software
 
 **Example Ticket:** HD-012
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user cannot join a Teams meeting or use their microphone or camera.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Incorrect audio or video device selected.
 - Disabled camera or microphone permissions.
@@ -826,7 +1070,9 @@ The user cannot join a Teams meeting or use their microphone or camera.
 - Outdated Teams application.
 - Account or licensing restrictions.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Determine whether the issue affects meetings, chat, or authentication.
 2. Verify internet connectivity.
@@ -844,33 +1090,49 @@ The user cannot join a Teams meeting or use their microphone or camera.
 - https://teams.microsoft.com
 - https://admin.microsoft.com
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The user successfully joins meetings and uses required audio and video devices.
 
-**Escalation Criteria:**
+**Verification:**
+
+Conduct a test meeting and confirm microphone, speaker, and camera functionality.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Organization-wide service issues, policy restrictions, or persistent device failures.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Reviewed Teams connectivity, device selection, and Windows privacy permissions. Applied corrective actions and verified meeting functionality.
 
 ---
 
-<h3 id="13-software-installation-failure">
-  <img src="https://img.shields.io/badge/SCENARIO_13-SOFTWARE_INSTALLATION_FAILURE-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="13-software-installation-failure"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_13-SOFTWARE_INSTALLATION_FAILURE-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 13: Software Installation Failure"/>
 </h3>
 
 **Category:** Application Support
 
 **Example Ticket:** HD-013
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user receives an error when attempting to install required software.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Insufficient administrative privileges.
 - Incompatible operating system.
@@ -879,7 +1141,9 @@ The user receives an error when attempting to install required software.
 - Corrupted installer.
 - Application control restrictions.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Obtain the installation error message.
 2. Verify that the software is approved.
@@ -900,37 +1164,53 @@ eventvwr.msc
 systeminfo
 ```
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 Approved software is installed and operates correctly.
+
+**Verification:**
+
+Launch the application and test the functionality required by the user.
 
 **Security Consideration:**
 
 Never disable security controls or grant permanent administrative access simply to complete an installation.
 
-**Escalation Criteria:**
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Application control restrictions, licensing problems, missing deployment permissions, or persistent installation failures.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Verified software approval, system compatibility, storage, and installation requirements. Completed installation using the authorized deployment process.
 
 ---
 
-<h3 id="14-application-crashing-or-freezing">
-  <img src="https://img.shields.io/badge/SCENARIO_14-APPLICATION_CRASHING-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="14-application-crashing-or-freezing"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_14-APPLICATION_CRASHING-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 14: Application Crashing"/>
 </h3>
 
 **Category:** Application Troubleshooting
 
 **Example Ticket:** HD-014
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 An application repeatedly crashes or becomes unresponsive.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Insufficient system resources.
 - Corrupted application files.
@@ -939,7 +1219,9 @@ An application repeatedly crashes or becomes unresponsive.
 - Conflicting background processes.
 - Damaged user profile.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Identify the affected application and version.
 2. Determine when the issue began.
@@ -965,33 +1247,49 @@ perfmon /rel
 - Event ID 1000: Application error.
 - Event ID 1002: Application hang.
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The application operates without repeated crashes or freezing.
 
-**Escalation Criteria:**
+**Verification:**
+
+Repeat the operation that previously caused the application to crash and confirm stable performance.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Persistent crashes, data corruption, multiple affected applications, or suspected malware.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Reproduced application failure, reviewed system resources and application logs, and performed approved corrective actions. Verified stable operation.
 
 ---
 
-<h3 id="15-microsoft-365-licensing-issues">
-  <img src="https://img.shields.io/badge/SCENARIO_15-MICROSOFT_365_LICENSING-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="15-microsoft-365-licensing-issues"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_15-MICROSOFT_365_LICENSING-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 15: Microsoft 365 Licensing"/>
 </h3>
 
 **Category:** Microsoft 365 Administration
 
 **Example Ticket:** HD-015
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user receives an Unlicensed Product message when opening Microsoft Office.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Missing Microsoft 365 license.
 - Incorrect account signed in.
@@ -999,7 +1297,9 @@ The user receives an Unlicensed Product message when opening Microsoft Office.
 - Disabled service plan.
 - Application activation failure.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Verify the user's identity and account.
 2. Confirm that the correct organizational account is signed in.
@@ -1016,15 +1316,25 @@ The user receives an Unlicensed Product message when opening Microsoft Office.
 
 https://admin.microsoft.com
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The required Microsoft 365 application activates successfully.
 
-**Escalation Criteria:**
+**Verification:**
+
+Confirm that the application recognizes the assigned license and that the user can access the required features.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Unavailable licenses, subscription problems, group-based licensing errors, or insufficient administrative permissions.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Reviewed account and license assignment. Corrected the approved licensing configuration and verified successful application activation.
 
@@ -1032,19 +1342,25 @@ Unavailable licenses, subscription problems, group-based licensing errors, or in
 
 <h2>Hardware and Operating Systems</h2>
 
-<h3 id="16-computer-running-slowly">
-  <img src="https://img.shields.io/badge/SCENARIO_16-SLOW_COMPUTER-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="16-computer-running-slowly"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_16-SLOW_COMPUTER-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 16: Slow Computer"/>
 </h3>
 
 **Category:** Windows Performance
 
 **Example Ticket:** HD-016
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user's workstation is responding slowly.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - High CPU utilization.
 - Insufficient available memory.
@@ -1054,7 +1370,9 @@ The user's workstation is responding slowly.
 - Background updates.
 - Malware or failing hardware.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Determine when the performance issue began.
 2. Identify whether one application or the entire system is affected.
@@ -1075,37 +1393,53 @@ resmon
 perfmon
 ```
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 System responsiveness improves and normal workstation functionality is restored.
+
+**Verification:**
+
+Compare resource utilization before and after troubleshooting and confirm improved responsiveness with the user.
 
 **Security Consideration:**
 
 Do not terminate endpoint security processes or disable corporate security software.
 
-**Escalation Criteria:**
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Suspected malware, failing storage, insufficient hardware capacity, or persistent performance issues.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Reviewed workstation resource utilization and startup configuration. Identified the performance bottleneck, applied approved corrective actions, and verified improvement.
 
 ---
 
-<h3 id="17-printer-not-printing">
-  <img src="https://img.shields.io/badge/SCENARIO_17-PRINTER_NOT_PRINTING-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="17-printer-not-printing"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_17-PRINTER_NOT_PRINTING-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 17: Printer Not Printing"/>
 </h3>
 
 **Category:** Peripheral Support
 
 **Example Ticket:** HD-017
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The user sends a document to a printer, but nothing prints.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Printer offline.
 - Incorrect printer selected.
@@ -1114,7 +1448,9 @@ The user sends a document to a printer, but nothing prints.
 - Print Spooler failure.
 - Network connectivity or driver issue.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Confirm the correct printer is selected.
 2. Verify printer power and physical status.
@@ -1146,33 +1482,49 @@ Restart-Service -Name Spooler
 
 Restarting the spooler can interrupt other print jobs. Assess the impact before proceeding.
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The printer successfully processes print jobs.
 
-**Escalation Criteria:**
+**Verification:**
+
+Print a test page and confirm that the user can print from their required application.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Hardware failure, print server outage, driver restrictions, or multiple affected users.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Checked printer status, connectivity, print queue, and spooler service. Applied the appropriate correction and verified a successful test print.
 
 ---
 
-<h3 id="18-monitor-or-docking-station-issues">
-  <img src="https://img.shields.io/badge/SCENARIO_18-MONITOR_AND_DOCKING_STATION-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="18-monitor-or-docking-station-issues"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_18-MONITOR_AND_DOCKING_STATION-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 18: Monitor and Docking Station"/>
 </h3>
 
 **Category:** Hardware Support
 
 **Example Ticket:** HD-018
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 An external monitor is not detected when connected to a laptop or docking station.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Loose or damaged cable.
 - Incorrect monitor input.
@@ -1181,7 +1533,9 @@ An external monitor is not detected when connected to a laptop or docking statio
 - Outdated graphics driver.
 - Incompatible USB-C port or docking station.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Verify monitor and docking station power.
 2. Inspect HDMI, DisplayPort, or USB-C connections.
@@ -1208,33 +1562,49 @@ dxdiag
 Windows + P
 ```
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The external monitor is detected and displays correctly.
 
-**Escalation Criteria:**
+**Verification:**
+
+Confirm the correct resolution, display arrangement, and extended or duplicated display mode.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Damaged hardware, unsupported docking configuration, or persistent graphics failure.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Verified power, cable connections, monitor input, and display configuration. Restored external monitor functionality and confirmed normal operation.
 
 ---
 
-<h3 id="19-windows-update-failure">
-  <img src="https://img.shields.io/badge/SCENARIO_19-WINDOWS_UPDATE_FAILURE-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="19-windows-update-failure"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_19-WINDOWS_UPDATE_FAILURE-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 19: Windows Update Failure"/>
 </h3>
 
 **Category:** Operating System Support
 
 **Example Ticket:** HD-019
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 Windows fails to download or install required updates.
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Insufficient storage.
 - Network connectivity issues.
@@ -1243,7 +1613,9 @@ Windows fails to download or install required updates.
 - Windows Update service failure.
 - Enterprise update policy restrictions.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Record the Windows Update error code.
 2. Review update history.
@@ -1273,33 +1645,49 @@ sfc /scannow
 
 These commands require administrative privileges and may take time to complete.
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 Required Windows updates install successfully.
 
-**Escalation Criteria:**
+**Verification:**
+
+Review Windows Update history, confirm successful installation, and verify normal workstation functionality.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Repeated update failures, enterprise policy restrictions, servicing corruption, or failed security updates requiring specialist intervention.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Reviewed update history, error codes, storage, and connectivity. Performed approved diagnostics and corrective actions. Verified update installation.
 
 ---
 
-<h3 id="20-computer-freezing-or-blue-screen">
-  <img src="https://img.shields.io/badge/SCENARIO_20-SYSTEM_FREEZE_OR_BSOD-0078D4?style=for-the-badge&labelColor=003366"/>
+<a name="20-computer-freezing-or-blue-screen"></a>
+
+<h3>
+  <img src="https://img.shields.io/badge/SCENARIO_20-SYSTEM_FREEZE_OR_BSOD-0078D4?style=for-the-badge&labelColor=003366" alt="Scenario 20: System Freeze or BSOD"/>
 </h3>
 
 **Category:** Operating System and Hardware Support
 
 **Example Ticket:** HD-020
 
-**Reported Problem:**
+<p>
+  <img src="https://img.shields.io/badge/REPORTED_PROBLEM-D32F2F?style=for-the-badge" alt="Reported Problem"/>
+</p>
 
 The workstation freezes unexpectedly or displays a Blue Screen of Death (BSOD).
 
-**Potential Causes:**
+<p>
+  <img src="https://img.shields.io/badge/POTENTIAL_CAUSES-E67E22?style=for-the-badge" alt="Potential Causes"/>
+</p>
 
 - Faulty device driver.
 - Defective memory.
@@ -1308,7 +1696,9 @@ The workstation freezes unexpectedly or displays a Blue Screen of Death (BSOD).
 - Corrupted system files.
 - Incompatible software or updates.
 
-**Troubleshooting Procedure:**
+<p>
+  <img src="https://img.shields.io/badge/TROUBLESHOOTING_PROCEDURE-0078D4?style=for-the-badge" alt="Troubleshooting Procedure"/>
+</p>
 
 1. Record the stop code or error message.
 2. Determine when the issue began.
@@ -1340,27 +1730,40 @@ Windows Memory Diagnostic requires a restart. Coordinate with the user before ru
 
 Event ID 41 indicates an unexpected shutdown but does not independently identify its cause.
 
-**Expected Resolution:**
+<p>
+  <img src="https://img.shields.io/badge/EXPECTED_RESOLUTION-228B22?style=for-the-badge" alt="Expected Resolution"/>
+</p>
 
 The workstation operates without repeated crashes or freezing.
 
-**Escalation Criteria:**
+**Verification:**
+
+Confirm that the system remains stable during normal use. Document the observation period and any recurring errors.
+
+<p>
+  <img src="https://img.shields.io/badge/ESCALATION_CRITERIA-7952B3?style=for-the-badge" alt="Escalation Criteria"/>
+</p>
 
 Repeated BSOD incidents, suspected hardware failure, data loss, boot failure, or unresolved system instability.
 
-**Example Ticket Documentation:**
+<p>
+  <img src="https://img.shields.io/badge/EXAMPLE_TICKET_DOCUMENTATION-003366?style=for-the-badge" alt="Example Ticket Documentation"/>
+</p>
 
 > Recorded system error information, reviewed reliability and event logs, and performed approved diagnostics. Documented findings and verified stability or escalated for further investigation.
 
 ---
 
-<h2>Essential Help Desk Commands</h2>
+## Essential Help Desk Commands
+
+### Networking Commands
 
 | Command | Purpose |
 |---|---|
 | `ipconfig` | Display basic IP configuration |
 | `ipconfig /all` | Display detailed network configuration |
 | `ipconfig /flushdns` | Clear the local DNS resolver cache |
+| `ipconfig /displaydns` | Display cached DNS records |
 | `ipconfig /release` | Release a DHCP-assigned IP address |
 | `ipconfig /renew` | Renew a DHCP lease |
 | `ping` | Test network reachability |
@@ -1368,32 +1771,55 @@ Repeated BSOD incidents, suspected hardware failure, data loss, boot failure, or
 | `tracert` | Trace the network path |
 | `netstat -ano` | Display network connections and process IDs |
 | `route print` | Display the routing table |
+| `net use` | View and manage network drive mappings |
+| `netsh wlan show interfaces` | Display wireless connection information |
+| `Test-NetConnection` | Test network and TCP port connectivity using PowerShell |
+
+### Identity and Account Management Commands
+
+| Command | Purpose |
+|---|---|
 | `whoami` | Identify the current user |
 | `whoami /groups` | Display current user group memberships |
 | `hostname` | Display the computer name |
-| `systeminfo` | Display system information |
+| `dsa.msc` | Open Active Directory Users and Computers |
 | `gpupdate /force` | Refresh Group Policy |
 | `gpresult /r` | Review applied Group Policy |
-| `net use` | View and manage network drive mappings |
+| `Search-ADAccount -LockedOut` | Identify locked Active Directory accounts |
+| `Unlock-ADAccount` | Unlock an authorized Active Directory account |
+| `Get-Acl` | Review resource access control information |
+
+### Windows Troubleshooting Commands
+
+| Command | Purpose |
+|---|---|
+| `systeminfo` | Display system information |
 | `taskmgr` | Open Task Manager |
 | `eventvwr.msc` | Open Event Viewer |
 | `services.msc` | Open Windows Services |
 | `devmgmt.msc` | Open Device Manager |
-| `dsa.msc` | Open Active Directory Users and Computers |
 | `appwiz.cpl` | Open Programs and Features |
 | `perfmon /rel` | Open Reliability Monitor |
+| `perfmon` | Open Performance Monitor |
 | `resmon` | Open Resource Monitor |
 | `sfc /scannow` | Check and repair protected system files |
+| `DISM /Online /Cleanup-Image /RestoreHealth` | Repair the Windows component store |
 | `winver` | Display the Windows version |
 | `dxdiag` | Open DirectX Diagnostic Tool |
+| `mdsched.exe` | Open Windows Memory Diagnostic |
+| `outlook.exe /safe` | Start classic Outlook in Safe Mode |
+| `Get-Printer` | Display installed printers using PowerShell |
+| `Get-Service -Name Spooler` | Check the Print Spooler service |
 
-Some commands require administrative privileges or additional Windows components. Commands that modify system settings should only be used when appropriate and authorized.
+> [!IMPORTANT]
+> Some commands require administrative privileges or additional Windows components. Commands that modify system settings should only be used when appropriate and authorized.
 
-Releasing an IP address can disconnect a remote support session.
+> [!WARNING]
+> Releasing an IP address can disconnect a remote support session. Coordinate restarts, service interruptions, and other potentially disruptive actions with the user.
 
 ---
 
-<h2>Common Windows Event IDs</h2>
+## Common Windows Event IDs
 
 | Event ID | Description |
 |---|---|
@@ -1408,26 +1834,27 @@ Releasing an IP address can disconnect a remote support session.
 | 4767 | User account unlocked |
 | 1000 | Application error |
 | 1002 | Application hang |
+| 1001 | BugCheck, when recorded by the relevant provider |
 | 41 | Unexpected system shutdown |
 
 Event IDs should be interpreted alongside their event source, log location, timestamp, and surrounding activity.
 
 ---
 
-<h2>Ticket Prioritization</h2>
+## Ticket Prioritization
 
 | Priority | Description | Example |
 |---|---|---|
-| P1 - Critical | Widespread business-critical outage | Organization-wide authentication outage |
-| P2 - High | Significant business disruption | Department unable to access required systems |
-| P3 - Medium | Individual user unable to perform required work | Locked account or workstation failure |
-| P4 - Low | Minor issue or routine request | Approved software installation request |
+| <img src="https://img.shields.io/badge/P1-CRITICAL-D32F2F?style=flat-square"/> | Widespread business-critical outage | Organization-wide authentication outage |
+| <img src="https://img.shields.io/badge/P2-HIGH-E67E22?style=flat-square"/> | Significant business disruption | Department unable to access required systems |
+| <img src="https://img.shields.io/badge/P3-MEDIUM-0078D4?style=flat-square"/> | Individual user unable to perform required work | Locked account or workstation failure |
+| <img src="https://img.shields.io/badge/P4-LOW-228B22?style=flat-square"/> | Minor issue or routine request | Approved software installation request |
 
 Priority should be determined using organizational impact, urgency, and established service-level agreements.
 
 ---
 
-<h2>Help Desk Ticket Documentation Template</h2>
+## Help Desk Ticket Documentation Template
 
 The following template provides a consistent approach to documenting support incidents.
 
@@ -1469,11 +1896,12 @@ Escalation Details:
 Final Status:
 ```
 
-Never include passwords, authentication codes, recovery secrets, or unnecessary personal information in support tickets.
+> [!CAUTION]
+> Never include passwords, authentication codes, recovery secrets, or unnecessary personal information in support tickets.
 
 ---
 
-<h2>Example Completed Support Ticket</h2>
+## Example Completed Support Ticket
 
 The following is a simulated support ticket demonstrating the documentation process.
 
@@ -1491,11 +1919,15 @@ The following is a simulated support ticket demonstrating the documentation proc
 | Troubleshooting | Verified identity, reviewed account status, and investigated authentication failures |
 | Resolution | Unlocked account following approved procedures |
 | Verification | User successfully authenticated |
-| Final Status | Resolved |
+| Final Status | <img src="https://img.shields.io/badge/STATUS-RESOLVED-228B22?style=flat-square"/> |
 
 ---
 
-<h2>Escalation Guidelines</h2>
+## Escalation Guidelines
+
+<p>
+  <img src="https://img.shields.io/badge/TIER_1-TIER_2_ESCALATION-7952B3?style=for-the-badge&labelColor=003366"/>
+</p>
 
 A Tier 1 technician should escalate incidents when:
 
@@ -1509,11 +1941,26 @@ A Tier 1 technician should escalate incidents when:
 - Hardware replacement is required.
 - An established SLA requires escalation.
 
-An escalation should include the reported issue, business impact, error messages, troubleshooting performed, relevant logs, and the current incident status.
+An escalation should include:
+
+- Reported issue.
+- Affected users and systems.
+- Business impact and urgency.
+- Exact error messages.
+- Troubleshooting already performed.
+- Relevant logs and diagnostic results.
+- Current incident status.
+- Recommended next steps, when appropriate.
 
 ---
 
-<h2>Security Best Practices</h2>
+## Security Best Practices
+
+<p>
+  <img src="https://img.shields.io/badge/SECURITY-LEAST_PRIVILEGE-003366?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/IDENTITY-VERIFICATION-0078D4?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/ACCESS-AUTHORIZATION-003366?style=for-the-badge"/>
+</p>
 
 - Verify user identity before resetting passwords or MFA methods.
 - Follow the principle of least privilege.
@@ -1528,84 +1975,114 @@ An escalation should include the reported issue, business impact, error messages
 
 ---
 
-<h2>Practical Lab Progress</h2>
+## Practical Lab Progress
 
 This checklist tracks hands-on validation of the troubleshooting scenarios. Scenarios should be marked complete only after practical testing and documentation.
 
 ### Account and Access Management
 
-- [ ] Forgotten password
-- [ ] Locked user account
-- [ ] MFA authentication failure
-- [ ] Unable to log in
-- [ ] Access denied to files or folders
+- [ ] 01 - Forgotten password
+- [ ] 02 - Locked user account
+- [ ] 03 - MFA authentication failure
+- [ ] 04 - Unable to log in
+- [ ] 05 - Access denied to files or folders
 
 ### Networking and Connectivity
 
-- [ ] No internet connection
-- [ ] Wi-Fi connection issues
-- [ ] VPN connection failure
-- [ ] DNS resolution issues
-- [ ] Unable to access network drives
+- [ ] 06 - No internet connection
+- [ ] 07 - Wi-Fi connection issues
+- [ ] 08 - VPN connection failure
+- [ ] 09 - DNS resolution issues
+- [ ] 10 - Unable to access network drives
 
 ### Microsoft 365 and Software
 
-- [ ] Outlook email issues
-- [ ] Microsoft Teams issues
-- [ ] Software installation failure
-- [ ] Application crashing or freezing
-- [ ] Microsoft 365 licensing issues
+- [ ] 11 - Outlook email issues
+- [ ] 12 - Microsoft Teams issues
+- [ ] 13 - Software installation failure
+- [ ] 14 - Application crashing or freezing
+- [ ] 15 - Microsoft 365 licensing issues
 
 ### Hardware and Operating Systems
 
-- [ ] Computer running slowly
-- [ ] Printer not printing
-- [ ] Monitor or docking station issues
-- [ ] Windows Update failure
-- [ ] Computer freezing or blue screen
+- [ ] 16 - Computer running slowly
+- [ ] 17 - Printer not printing
+- [ ] 18 - Monitor or docking station issues
+- [ ] 19 - Windows Update failure
+- [ ] 20 - Computer freezing or blue screen
 
 ---
 
-<h2>Related Hands-On Projects</h2>
+## Related Hands-On Projects
 
 This knowledge base complements my practical IT infrastructure, identity management, and technical support projects.
 
-### Active Directory Infrastructure and User Management
-
-- Domain controller deployment
-- User account administration
-- Password resets and account unlocking
-- Group Policy configuration
-- PowerShell automation
-- DNS configuration and authentication troubleshooting
-
-[View Active Directory Project](https://github.com/DavidDanielz/configure-ad)
-
-### Microsoft Entra ID User Support Lab
-
-- Cloud identity management
-- Security group administration
-- Multifactor authentication
-- MFA recovery
-- Session revocation
-- Audit and sign-in log analysis
-
-[View Microsoft Entra ID Project](https://github.com/DavidDanielz/Entra-ID-User-Support-Lab)
-
-### osTicket Help Desk Ticketing System
-
-- Ticketing system deployment
-- Ticket lifecycle management
-- Ticket prioritization
-- SLA configuration
-- Incident documentation
-- Ticket escalation and resolution
-
-[View osTicket Project](https://github.com/DavidDanielz/osticket-prereqs)
+<table>
+  <tr>
+    <td width="150" align="center">
+      <img src="https://i.imgur.com/pU5A58S.png" width="130" alt="Active Directory"/>
+    </td>
+    <td>
+      <h3>Active Directory Infrastructure and User Management</h3>
+      <p>Deployment and administration of a Windows Server Active Directory environment using Microsoft Azure virtual machines.</p>
+      <ul>
+        <li>Domain controller deployment</li>
+        <li>User account administration</li>
+        <li>Password resets and account unlocking</li>
+        <li>Group Policy configuration</li>
+        <li>PowerShell automation</li>
+        <li>DNS and authentication troubleshooting</li>
+      </ul>
+      <a href="https://github.com/DavidDanielz/configure-ad">
+        <img src="https://img.shields.io/badge/VIEW_PROJECT-0078D4?style=for-the-badge&logo=github&logoColor=white"/>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="150" align="center">
+      <img src="https://img.shields.io/badge/Microsoft-Entra_ID-0078D4?style=for-the-badge&labelColor=003366" alt="Microsoft Entra ID"/>
+    </td>
+    <td>
+      <h3>Microsoft Entra ID User Support Lab</h3>
+      <p>A cloud identity support lab demonstrating account administration, authentication troubleshooting, and MFA recovery.</p>
+      <ul>
+        <li>Cloud identity management</li>
+        <li>Security group administration</li>
+        <li>Multifactor authentication</li>
+        <li>MFA recovery</li>
+        <li>Session revocation</li>
+        <li>Audit and sign-in log analysis</li>
+      </ul>
+      <a href="https://github.com/DavidDanielz/Entra-ID-User-Support-Lab">
+        <img src="https://img.shields.io/badge/VIEW_PROJECT-0078D4?style=for-the-badge&logo=github&logoColor=white"/>
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="150" align="center">
+      <img src="https://i.imgur.com/Clzj7Xs.png" width="130" alt="osTicket"/>
+    </td>
+    <td>
+      <h3>osTicket Help Desk Ticketing System</h3>
+      <p>Deployment, configuration, and administration of a Help Desk ticketing system with simulated enterprise support incidents.</p>
+      <ul>
+        <li>Ticketing system deployment</li>
+        <li>Ticket lifecycle management</li>
+        <li>Ticket prioritization</li>
+        <li>SLA configuration</li>
+        <li>Incident documentation</li>
+        <li>Ticket escalation and resolution</li>
+      </ul>
+      <a href="https://github.com/DavidDanielz/osticket-prereqs">
+        <img src="https://img.shields.io/badge/VIEW_PROJECT-0078D4?style=for-the-badge&logo=github&logoColor=white"/>
+      </a>
+    </td>
+  </tr>
+</table>
 
 ---
 
-<h2>What I Am Learning</h2>
+## What I Am Learning
 
 Developing this knowledge base reinforces the importance of approaching technical problems systematically rather than relying on assumptions or immediately applying a solution.
 
@@ -1613,11 +2090,13 @@ Effective IT support requires more than technical knowledge. It requires clear c
 
 My objective is not simply to memorize troubleshooting commands, but to understand why a problem occurs, how to investigate it, and how to resolve it without creating additional problems.
 
+Coming from a strong customer service background, I understand the importance of remaining calm under pressure, communicating clearly, and following through until an issue is resolved.
+
 This repository will continue to evolve as I develop additional hands-on experience and expand my knowledge of enterprise IT support.
 
 ---
 
-<h2>Additional Resources</h2>
+## Additional Resources
 
 - [Microsoft Learn](https://learn.microsoft.com/)
 - [Windows Documentation](https://learn.microsoft.com/en-us/windows/)
@@ -1629,11 +2108,11 @@ This repository will continue to evolve as I develop additional hands-on experie
 
 ---
 
-<h2>Author</h2>
+## Author
 
-**David Peralta**
+<h3>David Peralta</h3>
 
-IT Support | Help Desk | Active Directory | Microsoft Entra ID | Azure | Technical Troubleshooting
+IT Support | Help Desk | Active Directory | Microsoft Entra ID | Azure | DNS & Networking | Technical Troubleshooting
 
 <p>
   <a href="https://www.linkedin.com/in/daviddperalta/">
@@ -1642,10 +2121,17 @@ IT Support | Help Desk | Active Directory | Microsoft Entra ID | Azure | Technic
   <a href="https://github.com/DavidDanielz">
     <img src="https://img.shields.io/badge/GitHub-003366?style=for-the-badge&logo=github&logoColor=white"/>
   </a>
+  <a href="mailto:david.peralta.tech@gmail.com">
+    <img src="https://img.shields.io/badge/Email-0078D4?style=for-the-badge&logo=gmail&logoColor=white"/>
+  </a>
 </p>
 
 ---
 
 <p align="center">
   <i>Identify the problem. Investigate the cause. Implement the solution. Verify the results.</i>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/KNOWLEDGE_BASE-CONTINUOUSLY_EVOLVING-0078D4?style=for-the-badge&labelColor=003366"/>
 </p>
