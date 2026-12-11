@@ -8,7 +8,7 @@
 
 <h2>Project Overview</h2>
 
-This repository is an evolving technical knowledge base that I use to strengthen my understanding of common enterprise IT support incidents. The initial documentation was developed with AI assistance and serves as a foundation for ongoing hands-on troubleshooting exercises, lab validation, and technical documentation.
+This repository is an evolving technical knowledge base that I use to strengthen my understanding of common enterprise IT support incidents. The initial documentation serves as a foundation for ongoing hands-on troubleshooting exercises, lab validation, and technical documentation.
 
 <h2>Project Objectives</h2>
 
