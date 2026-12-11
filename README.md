@@ -8,13 +8,7 @@
 
 <h2>Project Overview</h2>
 
-This repository is a practical IT Help Desk knowledge base designed to document troubleshooting procedures for 20 common technical support incidents encountered in a Windows-based enterprise environment.
-
-The objective is to develop a structured approach to identifying technical problems, investigating potential causes, implementing appropriate solutions, verifying functionality, and documenting incidents.
-
-This project also serves as a personal technical reference that I can continue expanding throughout my IT career.
-
-The scenarios are representative support cases intended for training and reference purposes. They do not represent actual production incidents.
+This repository is an evolving technical knowledge base that I use to strengthen my understanding of common enterprise IT support incidents. The initial documentation was developed with AI assistance and serves as a foundation for ongoing hands-on troubleshooting exercises, lab validation, and technical documentation.
 
 <h2>Project Objectives</h2>
 
